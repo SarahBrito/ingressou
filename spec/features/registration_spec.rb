@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.feature "User Registration", type: :feature do
+RSpec.feature "User Registration" do
   scenario "registers a new user and redirects to the Dashboard" do
     visit new_user_registration_path
 

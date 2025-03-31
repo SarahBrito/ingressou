@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.feature "Dashboard Access", type: :feature do
+RSpec.feature "Dashboard Access" do
   let(:user) { create(:user) }
 
   scenario "redirects to login page if user is not logged in" do

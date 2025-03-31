@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.feature "User Login", type: :feature do
+RSpec.feature "User Login" do
   let(:user) { create(:user) }
 
   scenario "logs in and redirects to the Dashboard" do
