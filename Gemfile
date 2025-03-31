@@ -57,6 +57,9 @@ end
 group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
+  gem "lookbook", ">= 2.3.8"
+  gem "listen"
+  gem "actioncable"
 end
 
 group :test do
@@ -70,3 +73,5 @@ gem "tailwindcss-rails", "~> 4.2"
 
 # Authentication
 gem "devise"
+
+gem "primer_view_components", "~> 0.39.0"
