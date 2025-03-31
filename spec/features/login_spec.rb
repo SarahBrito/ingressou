@@ -3,7 +3,7 @@ require 'rails_helper'
 RSpec.feature "User Login", type: :feature do
   let(:user) { create(:user) }
 
-  scenario "logs in and redirects to the Dashboard", js: true do
+  scenario "logs in and redirects to the Dashboard" do
     visit new_user_session_path
 
     fill_in "Email", with: user.email
