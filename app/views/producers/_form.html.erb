@@ -1,17 +1,14 @@
-<%= form_with(model: producer, class: "contents") do |form| %>
-  <% if producer.errors.any? %>
-    <div id="error_explanation" class="bg-red-50 text-red-500 px-3 py-2 font-medium rounded-md mt-3">
-      <h2><%= pluralize(producer.errors.count, "error") %> prohibited this producer from being saved:</h2>
+<div class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4 flex flex-col justify-center">
+  <h1 class="text-[#068EBA]">Novo Produtor</h1>
+  <%= form_with(model: @producer, local: true) do |f| %>
+    <div class="flex flex-col gap-4">
+      <%= render(Primer::Alpha::TextField.new(name: "producer[name]", label: "Nome", class: "p-4")) %>
+      <%= render(Primer::Alpha::TextArea.new(name: "producer[description]", label: "Descrição")) %>
+      <%= render(Primer::Alpha::TextField.new(name: "producer[website]", label: "Site", class: "p-4")) %>
+      <%= render(Primer::Alpha::TextField.new(name: "producer[social_media]", label: "Rede Social", class: "p-4")) %>
 
-      <ul class="list-disc ml-6">
-        <% producer.errors.each do |error| %>
-          <li><%= error.full_message %></li>
-        <% end %>
-      </ul>
+      <%= render(Primer::Beta::Button.new(type: :submit, scheme: :default)) { "Salvar" } %>
     </div>
   <% end %>
+</div>
 
-  <div class="inline">
-    <%= form.submit class: "w-full sm:w-auto rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white inline-block font-medium cursor-pointer" %>
-  </div>
-<% end %>

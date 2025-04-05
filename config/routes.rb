@@ -1,5 +1,5 @@
 Rails.application.routes.draw do
-  resources :producers
+  resources :producers, only: [ :new, :create, :show ]
   devise_for :users
 
   root to: "home#index"
