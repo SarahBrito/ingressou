@@ -1,0 +1,12 @@
+<% content_for :producer_name do %>
+  <%= @producer.name %>
+<% end %>
+
+<div class="md:w-2/3 w-full">
+  <%= render(Primer::Box.new(border: :bottom, p: 3)) do %>
+    <h2 class="font-bold text-4xl">Detalhes do Produtor</h2>
+  <% end %>
+  <%= render(Primer::Box.new(border: :bottom, p: 3)) do %>
+    <h2 class="font-bold text-4xl">Eventos</h2>
+  <% end %>
+</div>
