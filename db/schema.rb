@@ -16,7 +16,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_02_145235) do
 
   create_table "producers", force: :cascade do |t|
     t.bigint "user_id", null: false
-    t.string "name"
+    t.string "name", null: false
     t.text "description"
     t.string "website"
     t.string "social_media"
