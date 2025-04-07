@@ -4,6 +4,5 @@ FactoryBot.define do
     description { Faker::Lorem.paragraph }
     website { Faker::Internet.url }
     social_media { Faker::Internet.url }
-    # user
   end
 end
