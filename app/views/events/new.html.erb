@@ -1,0 +1,9 @@
+<% content_for :page_title do %>
+  Criar Novo Evento
+<% end %>
+
+<div class="md:w-2/3 w-full">
+  <h2 class="font-bold text-4xl">Novo Evento</h2>
+
+  <%= render "form", event: @event %>
+</div>

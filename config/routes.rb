@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  resources :events, only: [ :new, :create, :show ]
   resources :producers, only: [ :new, :create, :show ]
   devise_for :users
 

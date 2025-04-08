@@ -8,5 +8,11 @@
   <% end %>
   <%= render(Primer::Box.new(border: :bottom, p: 3)) do %>
     <h2 class="font-bold text-4xl">Eventos</h2>
+    <%= render(Primer::Beta::Button.new(
+        scheme: :default,
+        tag: :a,
+        href: new_event_path(producer_id: @producer.id) # Pass producer_id as a query parameter
+      )) { "Criar Evento" }
+    %>
   <% end %>
 </div>
