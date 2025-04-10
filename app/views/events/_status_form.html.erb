@@ -1,0 +1,10 @@
+<%= primer_form_with(model: @event) do |form| %>
+   <%= render(Primer::Alpha::Select.new(name: "event[status]", label: "Status")) do |c| %>
+    <% Event::STATUSES.each do |status| %>
+      <% c.option(label: status.capitalize, value: status, selected: @event.status == status || (status == "draft" && @event.status.nil?)) %>
+    <% end %>
+  <% end %>
+  <div>
+    <%= form.submit "Atualizar Status", class: "btn btn-primary" %>
+  </div>
+<% end %>
