@@ -5,4 +5,11 @@ RSpec.feature "Home Page" do
     visit root_path
     expect(page).to have_content("Home")
   end
+
+  scenario "navigate to login page" do
+    visit root_path
+    click_link "Entrar"
+    expect(page).to have_current_path(new_user_session_path)
+    expect(page).to have_content("Log in")
+  end
 end
