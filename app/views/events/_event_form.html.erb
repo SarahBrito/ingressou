@@ -1,17 +1,18 @@
+
 <%= render(Primer::Alpha::TextField.new(
   name: "event[title]", 
   label: "Titulo", 
   value: @event.title, 
   class: "p-3", 
-  required: true)) 
-%>
+  required: true,
+)) %>
 <%= render(Primer::Alpha::TextArea.new(
   name: "event[description]", 
   label: "Descrição", 
   value: @event.description, 
   class: "p-3", 
-  required: true)) 
-%>
+  required: true,
+)) %>
 
 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
   <%= render(Primer::Alpha::TextField.new(
@@ -20,16 +21,16 @@
     type: "datetime-local",
     value: @event.starts_at&.strftime("%Y-%m-%dT%H:%M"),
     class: "p-3", 
-    required: true)) 
-  %>
+    required: true,
+  )) %>
   <%= render(Primer::Alpha::TextField.new(
     name: "event[ends_at]",
     label: "Data de Término",
     type: "datetime-local",
     value: @event.ends_at&.strftime("%Y-%m-%dT%H:%M"),
     class: "p-3", 
-    required: true)) 
-  %>
+    required: true,
+  )) %>
 </div>
 
 <%= render(Primer::Alpha::Select.new(name: "event[category_id]", label: "Categoria", required: true)) do |c| %>

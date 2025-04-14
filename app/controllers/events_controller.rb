@@ -1,9 +1,8 @@
 class EventsController < ApplicationController
-  before_action :set_event, only: %i[ show edit ]
+  include ValidationFormat
 
-  def index
-    @events = Event.all
-  end
+  before_action :set_event, only: [ :show, :edit, :update ]
+  before_action :load_categories
 
   def show
   end
@@ -11,7 +10,6 @@ class EventsController < ApplicationController
   def new
     @event = Event.new
     @event.build_address
-    @categories = Category.order(:name)
   end
 
   def edit
@@ -19,21 +17,19 @@ class EventsController < ApplicationController
 
   def create
     @event = Event.new(event_params)
-    @event.producer_id = current_user.id
+    @event.producer = current_user.producers.first
 
     if @event.save
-      redirect_to event_path(@event), notice: "Event created successfully."
+      redirect_to event_path(@event), notice: "Evento criado com sucesso."
     else
       render :new, status: :unprocessable_entity
     end
   end
 
   def update
-    @event = Event.find(params[:id])
     if @event.update(event_params)
-      redirect_to event_path(@event), notice: "Status atualizado com sucesso."
+      redirect_to event_path(@event), notice: "Evento atualizado com sucesso."
     else
-      @categories = Category.order(:name)
       render :edit, status: :unprocessable_entity
     end
   end
@@ -41,6 +37,10 @@ class EventsController < ApplicationController
   private
     def set_event
       @event = Event.find(params[:id])
+    end
+
+    def load_categories
+      @categories = Category.order(:name)
     end
 
     def event_params
@@ -51,7 +51,7 @@ class EventsController < ApplicationController
         :ends_at,
         :producer_id,
         :category_id,
-        :status, # Ensure status is permitted
+        :status,
         :address_id,
         address_attributes: [
           :street,

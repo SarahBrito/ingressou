@@ -4,7 +4,8 @@
       name: "#{address_form.object_name}[street]", 
       label: "Rua", 
       value: address_form.object.street, 
-      class: "p-3"
+      class: "p-3",
+      required: true,
     )) %>
     <%= render(Primer::Alpha::TextField.new(
       name: "#{address_form.object_name}[number]", 
@@ -43,13 +44,15 @@
       name: "#{address_form.object_name}[city]", 
       label: "Cidade", 
       value: address_form.object.city, 
-      class: "p-3"
+      class: "p-3",
+      required: true,
     )) %>
     <%= render(Primer::Alpha::TextField.new(
       name: "#{address_form.object_name}[state]", 
       label: "Estado", 
       value: address_form.object.state, 
-      class: "p-3"
+      class: "p-3",
+      required: true,
     )) %>
   </div>
 <% end %>

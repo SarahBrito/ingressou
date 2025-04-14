@@ -20,9 +20,17 @@
           bg: :subtle,
           class: "hover:bg-gray-100 transition"
         )) do %>
-          <p class="text-sm font-semibold text-gray-500"><%= event.status&.capitalize %></p>
+          <%= render(Primer::Beta::Label.new(scheme: case event.status
+            when "published" then :success
+            when "draft" then :accent
+            when "canceled" then :danger
+            when "finished" then :done
+            else :default
+          end)) do %>
+            <%= translated_event_status(event.status) %>
+          <% end %>
           <h3 class="text-lg font-bold text-gray-800"><%= event.title %></h3>
-          <p class="text-sm text-gray-600 mt-2"><%= truncate(event.description, length: 100) %></p>
+          <p class="text-sm text-gray-600 mt-2"><%= event.description %></p>
         <% end %>
       <% end %>
     <% end %>

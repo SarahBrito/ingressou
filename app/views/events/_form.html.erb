@@ -2,7 +2,8 @@
   <div class="flex flex-col gap-6">
     <%= render(Primer::Box.new(classes: "space-y-6 bg-white shadow-md rounded-lg p-6")) do %>
       <h3 class="font-bold text-2xl text-[#068EBA] mb-3">Informações Básicas</h3>
-       <%= render "events/basic_form", f: f %>
+        <%= render "events/status_form", f:f %>
+       <%= render "events/event_form", f: f %>
     <% end %>
    
     <%= render(Primer::Box.new(classes: "space-y-6 bg-white shadow-md rounded-lg p-6")) do %>
@@ -11,7 +12,12 @@
     <% end %>
 
     <div class="flex justify-end mt-6">
-      <%= render(Primer::Beta::Button.new(type: :submit, size: :large, scheme: :primary, classes: "bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg")) { "Salvar" } %>
+      <%= render(Primer::Beta::Button.new(
+        type: :submit, 
+        size: :large, 
+        scheme: :primary, 
+        classes: "bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg")) { "Salvar" } 
+      %>
     </div>
   </div>
 <% end %>
