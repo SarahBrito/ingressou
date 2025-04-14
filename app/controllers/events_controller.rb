@@ -20,7 +20,7 @@ class EventsController < ApplicationController
     @event.producer = current_user.producers.first
 
     if @event.save
-      redirect_to event_path(@event), notice: "Evento criado com sucesso."
+      redirect_to producer_path(@event.producer), notice: "Evento criado com sucesso."
     else
       render :new, status: :unprocessable_entity
     end
