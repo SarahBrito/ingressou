@@ -10,9 +10,43 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_04_02_145235) do
+ActiveRecord::Schema[8.0].define(version: 2025_04_09_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "addresses", force: :cascade do |t|
+    t.string "street", null: false
+    t.string "number"
+    t.string "complement"
+    t.string "neighborhood"
+    t.string "city", null: false
+    t.string "state", null: false
+    t.string "zip_code"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "categories", force: :cascade do |t|
+    t.string "name", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "events", force: :cascade do |t|
+    t.string "title", null: false
+    t.text "description"
+    t.datetime "starts_at", null: false
+    t.datetime "ends_at", null: false
+    t.bigint "address_id"
+    t.bigint "producer_id"
+    t.bigint "category_id"
+    t.string "status"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["address_id"], name: "index_events_on_address_id"
+    t.index ["category_id"], name: "index_events_on_category_id"
+    t.index ["producer_id"], name: "index_events_on_producer_id"
+  end
 
   create_table "producers", force: :cascade do |t|
     t.bigint "user_id", null: false
@@ -37,5 +71,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_02_145235) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
+  add_foreign_key "events", "addresses"
+  add_foreign_key "events", "categories"
+  add_foreign_key "events", "producers"
   add_foreign_key "producers", "users"
 end

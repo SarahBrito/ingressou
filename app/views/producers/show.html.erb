@@ -2,11 +2,46 @@
   <%= @producer.name %>
 <% end %>
 
-<div class="md:w-2/3 w-full">
+<div class="mx-auto md:w-7xl w-full">
   <%= render(Primer::Box.new(border: :bottom, p: 3)) do %>
     <h2 class="font-bold text-4xl">Detalhes do Produtor</h2>
   <% end %>
   <%= render(Primer::Box.new(border: :bottom, p: 3)) do %>
     <h2 class="font-bold text-4xl">Eventos</h2>
   <% end %>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
+    <% @producer.events.each do |event| %>
+      <%= render(Primer::Beta::Link.new(href: event_path(event), scheme: :secondary, muted: true)) do %>
+         <%= render(Primer::Box.new(
+          p: 4,
+          border: true,
+          border_radius: 3,
+          bg: :subtle,
+          class: "hover:bg-gray-100 transition"
+        )) do %>
+          <%= render(Primer::Beta::Label.new(scheme: case event.status
+            when "published" then :success
+            when "draft" then :accent
+            when "canceled" then :danger
+            when "finished" then :done
+            else :default
+          end)) do %>
+            <%= Event.human_attribute_name("status.#{event.status}") %>
+          <% end %>
+          <h3 class="text-lg font-bold text-gray-800"><%= event.title %></h3>
+          <p class="text-sm text-gray-600 mt-2"><%= event.description %></p>
+        <% end %>
+      <% end %>
+    <% end %>
+  </div>
+
+  <%= render(Primer::Beta::IconButton.new(
+    scheme: :default,
+    size: :large,
+    icon: :plus,
+    tag: :a,
+    href: new_event_path(producer_id: @producer.id),
+    "aria-label": "Criar novo evento",
+  )) %>
 </div>

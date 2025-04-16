@@ -1,0 +1,62 @@
+<div class="mx-auto md:w-7xl w-full bg-white shadow-md rounded-lg p-6">
+  <%= render(Primer::Box.new(border: :bottom, mb: 2)) do %>
+    <div class="flex items-center justify-between">
+      <h2 class="text-3xl text-[#068EBA] mb-3"><%= @event.title %></h2>
+      <%= render(Primer::Beta::Button.new(
+        href: edit_event_path(@event), 
+        tag: :a,
+        scheme: :secondary, 
+        muted: true)) {'Editar'} %>
+    </div>
+    <p class="text-sm text-gray-500 mt-2">
+      Status: 
+      <%= render(Primer::Beta::Label.new(scheme: case @event.status
+        when "published" then :success
+        when "draft" then :accent
+        when "canceled" then :danger
+        when "finished" then :done
+        else :default
+      end)) do %>
+        <%= Event.human_attribute_name("status.#{@event.status}") %>
+      <% end %>
+    </p>
+    <p class="text-sm text-gray-500 mt-2">
+      Categoria: <span><%= @event.category&.name || "Não especificada" %></span>
+    </p>
+  <% end %>
+ 
+  <%= render(Primer::Box.new(border: :bottom, mb: 2)) do %>
+    <h2 class="text-2xl text-[#068EBA] mb-3">Descrição</h2>
+    <p class="text-gray-600 leading-relaxed"><%= @event.description %></p>
+  <% end %>
+      
+ <%= render(Primer::Box.new(border: :bottom, mb: 2)) do %>
+   <h2 class="text-2xl text-[#068EBA] mb-3">Data e Hora</h2>
+      <ul class="text-gray-600 mb-3">
+        <li><strong>Início:</strong> 
+          <%= @event.starts_at&.strftime("%d/%m/%Y") %> às <%= @event.starts_at&.strftime("%H:%M") %>
+        </li>
+        <li><strong>Término:</strong>
+          <%= @event.ends_at&.strftime("%d/%m/%Y") %> às <%= @event.ends_at&.strftime("%H:%M") %>
+        </li>
+      </ul>
+  <% end %>
+
+
+   <%= render(Primer::Box.new(border: :bottom, mb: 2)) do %>
+   <h2 class="text-2xl text-[#068EBA] mb-3">Endereço</h2>
+    <% if @event.address.present? %>
+      <ul class="text-gray-600 leading-relaxed">
+        <li><strong>Rua:</strong> <%= @event.address.street %></li>
+        <li><strong>Número:</strong> <%= @event.address.number %></li>
+        <li><strong>Complemento:</strong> <%= @event.address.complement %></li>
+        <li><strong>Bairro:</strong> <%= @event.address.neighborhood %></li>
+        <li><strong>Cidade:</strong> <%= @event.address.city %></li>
+        <li><strong>Estado:</strong> <%= @event.address.state %></li>
+        <li><strong>CEP:</strong> <%= @event.address.zip_code %></li>
+      </ul>
+    <% else %>
+      <p class="text-gray-500">Endereço não informado.</p>
+    <% end %>
+  <% end %>
+</div>

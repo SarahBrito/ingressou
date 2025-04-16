@@ -1,0 +1,8 @@
+<div class="w-1/5">
+  <%= render(Primer::Alpha::Select.new(name: "event[status]", label: "Status")) do |c| %>
+    <% Event.statuses.keys.each do |status| %>
+      <% c.option(label: Event.human_attribute_name("status.#{status}"), value: status, selected: @event.status == status || (status == "draft" && @event.status.nil?)) %>
+    <% end %>
+  <% end %>
+</div>
+

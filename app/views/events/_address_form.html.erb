@@ -1,0 +1,58 @@
+<%= f.fields_for :address do |address_form| %>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <%= render(Primer::Alpha::TextField.new(
+      name: "#{address_form.object_name}[street]", 
+      label: "Rua", 
+      value: address_form.object.street, 
+      class: "p-3",
+      required: true,
+    )) %>
+    <%= render(Primer::Alpha::TextField.new(
+      name: "#{address_form.object_name}[number]", 
+      label: "Número", 
+      value: address_form.object.number, 
+      class: "p-3"
+    )) %>
+  </div>
+
+  <div class="grid grid-cols-1 gap-4">
+    <%= render(Primer::Alpha::TextField.new(
+      name: "#{address_form.object_name}[complement]", 
+      label: "Complemento", 
+      value: address_form.object.complement, 
+      class: "p-3"
+    )) %>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <%= render(Primer::Alpha::TextField.new(
+      name: "#{address_form.object_name}[neighborhood]", 
+      label: "Bairro", 
+      value: address_form.object.neighborhood, 
+      class: "p-3"
+    )) %>
+    <%= render(Primer::Alpha::TextField.new(
+      name: "#{address_form.object_name}[zip_code]", 
+      label: "CEP", 
+      value: address_form.object.zip_code, 
+      class: "p-3"
+    )) %>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <%= render(Primer::Alpha::TextField.new(
+      name: "#{address_form.object_name}[city]", 
+      label: "Cidade", 
+      value: address_form.object.city, 
+      class: "p-3",
+      required: true,
+    )) %>
+    <%= render(Primer::Alpha::TextField.new(
+      name: "#{address_form.object_name}[state]", 
+      label: "Estado", 
+      value: address_form.object.state, 
+      class: "p-3",
+      required: true,
+    )) %>
+  </div>
+<% end %>

@@ -1,0 +1,37 @@
+pt-BR:
+  activerecord:
+    models:
+      user: Usuário
+      producer: Produtor
+      event: "Evento"
+    attributes:
+      user:
+        name: Nome
+        email: E-mail
+        password: Senha
+        password_confirmation: Confirmação de Senha
+      producer:
+        name: Nome
+        description: Descrição
+        address: Endereço
+        website: Site
+        social_media: Mídias Sociais
+      event:
+        title: "Título"
+        description: "Descrição"
+        starts_at: "Data de Início"
+        ends_at: "Data de Término"
+      event/status:
+        draft: "Rascunho"
+        published: "Publicado"
+        canceled: "Cancelado"
+        finished: "Finalizado"
+      address:
+        street: Rua
+        number: Número
+        neighborhood: Bairro
+        city: Cidade
+        state: Estado
+        zip_code: CEP
+    errors:
+      models:

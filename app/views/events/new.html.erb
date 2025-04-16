@@ -1,0 +1,10 @@
+<% content_for :page_title do %>
+  Criar Evento
+<% end %>
+
+<div class="mx-auto md:w-7xl w-full">
+  <%= render(Primer::Box.new(border: :bottom, p: 3, mb: 3)) do %>
+    <h2 class="font-bold text-4xl">Criar Evento</h2>
+  <% end %>
+  <%= render "form", event: @event %>
+</div>
