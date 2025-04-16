@@ -74,4 +74,4 @@ gem "tailwindcss-rails", "~> 4.2"
 # Authentication
 gem "devise"
 
-gem "primer_view_components", "~> 0.40.0"
+gem "primer_view_components", "~> 0.42.0"
