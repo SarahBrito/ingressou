@@ -241,9 +241,9 @@ GEM
     pp (0.6.2)
       prettyprint
     prettyprint (0.2.0)
-    primer_view_components (0.40.0)
-      actionview (>= 5.0.0)
-      activesupport (>= 5.0.0)
+    primer_view_components (0.42.0)
+      actionview (>= 7.1.0)
+      activesupport (>= 7.1.0)
       octicons (>= 18.0.0)
       view_component (>= 3.1, < 4.0)
     prism (1.4.0)
@@ -454,7 +454,7 @@ DEPENDENCIES
   listen
   lookbook (>= 2.3.8)
   pg (~> 1.1)
-  primer_view_components (~> 0.40.0)
+  primer_view_components (~> 0.42.0)
   propshaft
   puma (>= 5.0)
   rails (~> 8.0.2)
