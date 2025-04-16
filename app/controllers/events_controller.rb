@@ -1,6 +1,4 @@
 class EventsController < ApplicationController
-  include ValidationFormat
-
   before_action :set_event, only: [ :show, :edit, :update ]
   before_action :load_categories
 

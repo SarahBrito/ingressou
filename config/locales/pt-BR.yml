@@ -21,11 +21,11 @@ pt-BR:
         description: "Descrição"
         starts_at: "Data de Início"
         ends_at: "Data de Término"
-        status:
-          draft: "Rascunho"
-          published: "Publicado"
-          canceled: "Cancelado"
-          finished: "Finalizado"
+      event/status:
+        draft: "Rascunho"
+        published: "Publicado"
+        canceled: "Cancelado"
+        finished: "Finalizado"
       address:
         street: Rua
         number: Número
@@ -35,4 +35,3 @@ pt-BR:
         zip_code: CEP
     errors:
       models:
-            

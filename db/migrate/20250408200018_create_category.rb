@@ -22,10 +22,7 @@ class CreateCategory < ActiveRecord::Migration[8.0]
     ]
 
     categories.each do |category_name|
-      execute <<-SQL
-        INSERT INTO categories (name, created_at, updated_at)
-        VALUES ('#{category_name}', NOW(), NOW());
-      SQL
+      Category.create(name: category_name)
     end
   end
 

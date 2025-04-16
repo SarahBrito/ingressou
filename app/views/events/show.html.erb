@@ -17,7 +17,7 @@
         when "finished" then :done
         else :default
       end)) do %>
-        <%= translated_event_status(@event.status) %>
+        <%= Event.human_attribute_name("status.#{@event.status}") %>
       <% end %>
     </p>
     <p class="text-sm text-gray-500 mt-2">
