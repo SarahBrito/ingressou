@@ -7,8 +7,8 @@ RSpec.feature "User Login" do
   scenario "redirects to new producer page if user has no producer" do
     visit new_user_session_path
 
-    fill_in "Email", with: user_without_producer.email
-    fill_in "Password", with: user_without_producer.password
+    fill_in "E-mail", with: user_without_producer.email
+    fill_in "Senha", with: user_without_producer.password
     click_button "Log in"
 
     expect(page).to have_current_path(new_producer_path)
@@ -18,8 +18,8 @@ RSpec.feature "User Login" do
   scenario "redirects to producer show page if user has a producer" do
     visit new_user_session_path
 
-    fill_in "Email", with: user_with_producer.email
-    fill_in "Password", with: user_with_producer.password
+    fill_in "E-mail", with: user_with_producer.email
+    fill_in "Senha", with: user_with_producer.password
     click_button "Log in"
 
     expect(page).to have_current_path(producer_path(user_with_producer.producers.first))
