@@ -3,7 +3,6 @@ require 'rails_helper'
 RSpec.feature "Event" do
   let(:user) { create(:user, :with_producer) }
   let(:producer) { user.producers.first }
-  let(:event_attributes) { attributes_for(:event) }
 
   before do
     login_as(user, scope: :user)
@@ -18,19 +17,25 @@ RSpec.feature "Event" do
 
     expect(page).to have_content("Criar Evento")
 
-    fill_in "Titulo", with: event_attributes[:title]
-    fill_in "Descrição", with: event_attributes[:description]
-    fill_in "Data de Início", with: event_attributes[:starts_at].strftime("%d/%m/%Y %H:%M")
-    fill_in "Data de Término", with: event_attributes[:ends_at].strftime("%d/%m/%Y %H:%M")
+    fill_in "Titulo", with: "Event Title"
+    fill_in "Descrição", with: "Event Description"
+    fill_in "Data de Início", with: (Date.tomorrow.to_time.change(hour: 10, min: 0)).strftime("%d/%m/%Y %H:%M")
+    fill_in "Data de Término", with: (Date.tomorrow.to_time.change(hour: 12, min: 0)).strftime("%d/%m/%Y %H:%M")
 
     select category.name, from: "Categoria"
 
-    click_button "Salvar"
+    # fill_in "Rua", with: "Rua Exemplo"
+    # fill_in "Cidade", with: "Cidade Exemplo"
+    # fill_in "Estado", with: "Estado Exemplo"
+
+    expect { click_button "Salvar" }.to change { Event.count }.by(1).and change { Address.count }.by(1)
 
     expect(page).to have_current_path(producer_path(producer))
+    expect(page).to have_content("Event Title")
+    expect(page).to have_content("Event Description")
   end
 
-  scenario "List Events on Producer Show Page" do
+  scenario "List with Events on Producer Show Page" do
     events = create_list(:event, 3, producer: producer)
 
     visit producer_path(producer)
@@ -38,6 +43,13 @@ RSpec.feature "Event" do
     events.each do |event|
       expect(page).to have_content(event.title)
     end
+  end
+
+  scenario "Does not list events on  producer page" do
+    visit producer_path(producer)
+
+    expect(page).to have_selector('a.Button--iconOnly')
+    expect(page).not_to have_content("Event Title")
   end
 
   scenario "Navigate to Event Show Page from Event Card" do
@@ -52,7 +64,7 @@ RSpec.feature "Event" do
   end
 
   scenario "Edit Event" do
-    event = create(:event, producer: producer)
+    event = create(:event, title: "Event title", producer: producer)
 
     visit event_path(event)
 
@@ -63,7 +75,7 @@ RSpec.feature "Event" do
     fill_in "Titulo", with: "Updated Event Title"
     select event.category.name, from: "Categoria"
 
-    click_button "Salvar"
+    expect { click_button "Salvar" }.to change { event.reload.title }.from("Event title").to("Updated Event Title")
 
     expect(page).to have_content("Updated Event Title")
     expect(page).to have_current_path(event_path(event))
