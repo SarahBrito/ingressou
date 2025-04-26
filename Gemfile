@@ -60,6 +60,7 @@ group :development do
   gem "lookbook", ">= 2.3.8"
   gem "listen"
   gem "actioncable"
+  gem "annotate"
 end
 
 group :test do
