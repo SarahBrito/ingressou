@@ -1,0 +1,34 @@
+<div style="width: 170px;">
+  <%= render Primer::Alpha::TextField.new(
+      name: "lot[price_cents]",
+      label: "Preço",
+      placeholder: "R$ 0,00",
+      visually_hide_label: true,
+      value: @lot.price_cents,
+      class: "p-3",
+      required: true
+    ) %>
+</div>
+<div style="width: 170px;">
+  <%= render Primer::Alpha::TextField.new(
+    name: "lot[starts_on]",
+    label: "Data de Início",
+    visually_hide_label: true,
+    type: "date",
+    value: @lot.starts_on&.strftime("%Y-%m-%d"),
+    class: "p-3",
+    required: true
+  ) %>
+</div>
+<div style="width: 170px;">
+ <%= render Primer::Alpha::TextField.new(
+    name: "lot[ends_on]",
+    label: "Data de Término",
+    visually_hide_label: true,
+    type: "date",
+    value: @lot.ends_on&.strftime("%Y-%m-%d"),
+    class: "p-3",
+    required: true
+  ) %>
+</div>
+   

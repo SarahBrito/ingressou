@@ -1,0 +1,10 @@
+<% content_for :title, "Editing lot" %>
+
+<div class="mx-auto md:w-7xl w-full">
+  <%= render(Primer::Box.new(border: :bottom, p: 3, mb: 3)) do %>
+    <h2 class="font-bold text-4xl">Editar Lote</h2>
+  <% end %>
+  <%= turbo_frame_tag @lot do %>
+    <%= render "form", lot: @lot, event: @event %>
+  <% end %>
+</div>

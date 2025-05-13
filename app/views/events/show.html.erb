@@ -1,38 +1,37 @@
-<div class="mx-auto md:w-7xl w-full bg-white shadow-md rounded-lg p-6">
-  <%= render(Primer::Box.new(border: :bottom, mb: 2)) do %>
-    <div class="flex items-center justify-between">
-      <h2 class="text-3xl text-[#068EBA] mb-3"><%= @event.title %></h2>
-      <%= render(Primer::Beta::Button.new(
-        href: edit_event_path(@event), 
-        tag: :a,
-        scheme: :secondary, 
-        muted: true)) {'Editar'} %>
-    </div>
-    <p class="text-sm text-gray-500 mt-2">
-      Status: 
-      <%= render(Primer::Beta::Label.new(scheme: case @event.status
-        when "published" then :success
-        when "draft" then :accent
-        when "canceled" then :danger
-        when "finished" then :done
-        else :default
-      end)) do %>
-        <%= Event.human_attribute_name("status.#{@event.status}") %>
-      <% end %>
-    </p>
-    <p class="text-sm text-gray-500 mt-2">
-      Categoria: <span><%= @event.category&.name || "Não especificada" %></span>
-    </p>
-  <% end %>
- 
-  <%= render(Primer::Box.new(border: :bottom, mb: 2)) do %>
-    <h2 class="text-2xl text-[#068EBA] mb-3">Descrição</h2>
-    <p class="text-gray-600 leading-relaxed"><%= @event.description %></p>
-  <% end %>
-      
- <%= render(Primer::Box.new(border: :bottom, mb: 2)) do %>
-   <h2 class="text-2xl text-[#068EBA] mb-3">Data e Hora</h2>
-      <ul class="text-gray-600 mb-3">
+<div class="mx-auto md:w-7xl w-full flex flex-col gap-4">
+  <%= render(Primer::Box.new(classes: "space-y-6 bg-white shadow-md rounded-lg p-6")) do %>
+    <%= render(Primer::Box.new(border: :bottom, mb: 2)) do %>
+      <div class="flex items-center justify-between">
+        <h2 class="text-3xl text-[#068EBA] mb-3"><%= @event.title %></h2>
+        <div class="flex space-x-2">
+          <%= render(Primer::Beta::Button.new(
+            href: producer_path(@event.producer), 
+            tag: :a,
+            scheme: :primary, 
+            muted: false)) {'Área do Produtor'} %>
+          <%= render(Primer::Beta::Button.new(
+            href: edit_event_path(@event), 
+            tag: :a,
+            scheme: :secondary, 
+            muted: true)) {'Editar'} %>
+        </div>
+      </div>
+      <p class="text-sm text-gray-500 mt-2">
+        <strong>Status: </strong>
+        <%= render(Primer::Beta::Label.new(scheme: case @event.status
+          when "published" then :success
+          when "draft" then :accent
+          when "canceled" then :danger
+          when "finished" then :done
+          else :default
+        end)) do %>
+          <%= Event.human_attribute_name("status.#{@event.status}") %>
+        <% end %>
+      </p>
+      <p class="text-sm text-gray-500 mt-2">
+        <strong>Categoria:</strong> <span><%= @event.category&.name || "Não especificada" %></span>
+      </p>
+      <ul class=" flex space-x-2 text-gray-600 mb-3">
         <li><strong>Início:</strong> 
           <%= @event.starts_at&.strftime("%d/%m/%Y") %> às <%= @event.starts_at&.strftime("%H:%M") %>
         </li>
@@ -40,23 +39,73 @@
           <%= @event.ends_at&.strftime("%d/%m/%Y") %> às <%= @event.ends_at&.strftime("%H:%M") %>
         </li>
       </ul>
-  <% end %>
-
-
-   <%= render(Primer::Box.new(border: :bottom, mb: 2)) do %>
-   <h2 class="text-2xl text-[#068EBA] mb-3">Endereço</h2>
-    <% if @event.address.present? %>
-      <ul class="text-gray-600 leading-relaxed">
-        <li><strong>Rua:</strong> <%= @event.address.street %></li>
-        <li><strong>Número:</strong> <%= @event.address.number %></li>
-        <li><strong>Complemento:</strong> <%= @event.address.complement %></li>
-        <li><strong>Bairro:</strong> <%= @event.address.neighborhood %></li>
-        <li><strong>Cidade:</strong> <%= @event.address.city %></li>
-        <li><strong>Estado:</strong> <%= @event.address.state %></li>
-        <li><strong>CEP:</strong> <%= @event.address.zip_code %></li>
-      </ul>
-    <% else %>
-      <p class="text-gray-500">Endereço não informado.</p>
     <% end %>
+  
+    <%= render(Primer::Box.new(border: :bottom, mb: 2)) do %>
+      <h2 class="text-2xl text-[#068EBA] mb-3">Descrição</h2>
+      <p class="text-gray-600 leading-relaxed"><%= @event.description %></p>
+    <% end %>
+
+    <%= render(Primer::Box.new(mb: 2)) do %>
+      <h2 class="text-2xl text-[#068EBA] mb-3">Local do Evento</h2>
+      <% if @event.address.present? %>
+        <div class="flex flex-wrap md:flex-nowrap gap-4 text-gray-600 leading-relaxed">
+          <div class="flex-1">
+            <p><strong>Rua:</strong> <%= @event.address.street %></p>
+            <p><strong>Número:</strong> <%= @event.address.number %></p>
+            <p><strong>Complemento:</strong> <%= @event.address.complement %></p>
+          </div>
+          <div class="flex-1">
+            <p><strong>Bairro:</strong> <%= @event.address.neighborhood %></p>
+            <p><strong>Cidade:</strong> <%= @event.address.city %></p>
+            <p><strong>Estado:</strong> <%= @event.address.state %></p>
+          </div>
+          <div class="flex-1">
+            <p><strong>CEP:</strong> <%= @event.address.zip_code %></p>
+          </div>
+        </div>
+      <% else %>
+        <p class="text-gray-500">Endereço não informado.</p>
+      <% end %>
+    <% end %>
+  <% end %>
+  
+  
+  <%= render(Primer::Box.new(classes: "space-y-6 bg-white shadow-md rounded-lg p-6 w-[600px] border")) do %>
+    <h2 class="font-bold text-2xl text-[#068EBA] mb-3">Adicionar Lotes</h2>
+
+    <%= turbo_frame_tag @event do %>
+        <div class="mx-auto flex items-center justify-between bg-gray-100 rounded-md p-2" style="width: 800px;">
+          <div style="width: 170px;">
+            <%= render(Primer::Box.new(border: false)) { "Preço" } %>
+          </div>
+          <div style="width: 170px;">
+            <%= render(Primer::Box.new(border: false )) { "Data Inicio" } %>
+          </div>
+          <div style="width: 170px;">
+            <%= render(Primer::Box.new(border: false)) { "Data Fim" } %>
+          </div>
+          <div style="width: 170px;">
+            <%= render(Primer::Box.new(border: false)) { "Ações" } %>
+          </div>
+        </div>
+        
+        <%= turbo_frame_tag nested_dom_id(@event, "lot_items") do %>
+          <%= render @event.lots, event: @event %>
+        <% end %>
+  
+        <%= turbo_frame_tag nested_dom_id(@event, Lot.new) %>
+        
+        <div class="w-full flex justify-center border border-dashed p-4">
+          <%= link_to "Aicionar Lote",
+          [:new, @event, :lot],
+          data: { turbo_frame: nested_dom_id(@event, Lot.new) },
+          class: "btn btn--primary" 
+        %>
+        </div>
+      
+    <% end %>
+    </div>
+    
   <% end %>
 </div>
