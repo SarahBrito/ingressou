@@ -6,6 +6,9 @@ class Lot < ApplicationRecord
   belongs_to :parent, class_name: "Lot", optional: true
   validates  :price_cents, presence: true
 
+  # Adiciona validação para garantir que a data final não seja anterior à data de início
+  validates :ends_on, comparison: { greater_than_or_equal_to: :starts_on, message: "A data final não pode ser anterior à data de início." }
+
   monetize :price_cents, as: :price, with_model_currency: :currency
 
   scope :active, -> { where(status: "active") }

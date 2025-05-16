@@ -76,18 +76,10 @@
 
     <%= turbo_frame_tag @event do %>
         <div class="mx-auto flex items-center justify-between bg-gray-100 rounded-md p-2" style="width: 800px;">
-          <div style="width: 170px;">
-            <%= render(Primer::Box.new(border: false)) { "Preço" } %>
-          </div>
-          <div style="width: 170px;">
-            <%= render(Primer::Box.new(border: false )) { "Data Inicio" } %>
-          </div>
-          <div style="width: 170px;">
-            <%= render(Primer::Box.new(border: false)) { "Data Fim" } %>
-          </div>
-          <div style="width: 170px;">
-            <%= render(Primer::Box.new(border: false)) { "Ações" } %>
-          </div>
+          <div style="width: 170px;" class="text-center font-bold text-gray-700"> Preço </div>
+          <div style="width: 170px;" class="text-center font-bold text-gray-700"> Inicio </div>
+          <div style="width: 170px;" class="text-center font-bold text-gray-700"> Término </div>
+          <div style="width: 170px;"></div>
         </div>
         
         <%= turbo_frame_tag nested_dom_id(@event, "lot_items") do %>

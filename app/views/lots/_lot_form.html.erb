@@ -1,10 +1,10 @@
 <div style="width: 170px;">
   <%= render Primer::Alpha::TextField.new(
-      name: "lot[price_cents]",
+      name: "lot[price]",
       label: "Preço",
       placeholder: "R$ 0,00",
       visually_hide_label: true,
-      value: @lot.price_cents,
+      value: @lot.price,
       class: "p-3",
       required: true
     ) %>
