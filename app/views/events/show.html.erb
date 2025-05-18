@@ -89,7 +89,7 @@
         <%= turbo_frame_tag nested_dom_id(@event, Lot.new) %>
         
         <div class="w-full flex justify-center border border-dashed p-4">
-          <%= link_to "Aicionar Lote",
+          <%= link_to "Adicionar Lote",
           [:new, @event, :lot],
           data: { turbo_frame: nested_dom_id(@event, Lot.new) },
           class: "btn btn--primary" 
