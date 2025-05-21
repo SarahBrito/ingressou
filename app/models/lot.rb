@@ -2,7 +2,6 @@ class Lot < ApplicationRecord
   has_ancestry
 
   belongs_to :event
-  has_one :child, class_name: "Lot", foreign_key: :parent_id
   belongs_to :parent, class_name: "Lot", optional: true
   validates  :price_cents, :starts_on, :ends_on, presence: true
 
@@ -12,13 +11,11 @@ class Lot < ApplicationRecord
 
   enum :status, { active: "active", inactive: "inactive" }, default: "inactive"
 
-  before_save :set_active_if_first
+  before_validation :set_active_if_first, on: :create
 
   private
 
   def set_active_if_first
-    if event.lots.none?(&:active?) && self.status != "active"
-      self.status = "active"
-    end
+    self.status = "active"  unless event.lots.exists?
   end
 end
