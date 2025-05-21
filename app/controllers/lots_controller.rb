@@ -8,10 +8,7 @@ class LotsController < ApplicationController
   def new
     last_lot = @event.lots.order(ends_on: :desc).first
     @lot = @event.lots.build
-
-    if last_lot&.ends_on.present?
-      @lot.starts_on = last_lot.ends_on + 1.day
-    end
+    @lot.starts_on = last_lot.ends_on + 1.day if last_lot.present?
   end
 
   def edit
@@ -25,8 +22,8 @@ class LotsController < ApplicationController
 
     if @lot.save
       respond_to do |format|
-        format.html { redirect_to event_path(@event), notice: "Item was successfully created." }
-        format.turbo_stream { flash.now[:notice] = "Item was successfully created." }
+        format.html { redirect_to event_path(@event), notice: "Lote criado com sucesso." }
+        format.turbo_stream { flash.now[:notice] = "Lote criado com sucesso." }
       end
     else
       render :new, status: :unprocessable_entity
@@ -34,14 +31,15 @@ class LotsController < ApplicationController
   end
 
   def update
-    if @lot.update(lot_params)
-      if @lot.children.any? && @lot.saved_change_to_ends_on?
-        @child_lot = @lot.children.first
-        @child_lot.update(starts_on: @lot.ends_on + 1.day)
+    @lot.assign_attributes(**lot_params)
+
+    if @lot.save
+      if @lot.has_children?
+        @lot.children.update(starts_on: @lot.ends_on + 1.day)
       end
 
       respond_to do |format|
-        format.html { redirect_to event_path(@event), notice: "Item was successfully updated." }
+        format.html { redirect_to event_path(@event), notice: "Lote atualizado com sucesso." }
         format.turbo_stream
       end
     else
@@ -53,8 +51,8 @@ class LotsController < ApplicationController
     @lot.destroy
 
     respond_to do |format|
-      format.html { redirect_to event_path(@event), notice: "Date was successfully destroyed." }
-      format.turbo_stream { flash.now[:notice] = "Date was successfully destroyed." }
+      format.html { redirect_to event_path(@event), notice: "Lote deletado com sucesso." }
+      format.turbo_stream { flash.now[:notice] = "Lote deletado com sucesso." }
     end
   end
 
@@ -68,7 +66,6 @@ class LotsController < ApplicationController
     @lot = @event.lots.find(params[:id])
   end
 
-  # Only allow a list of trusted parameters through.
   def lot_params
     params.require(:lot).permit(:price, :starts_on, :ends_on)
   end

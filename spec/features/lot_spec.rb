@@ -21,7 +21,7 @@ RSpec.feature "Lot" do
     fill_in "Data de Início", with: Date.tomorrow.strftime("%d/%m/%Y")
     fill_in "Data de Término", with: (Date.tomorrow + 2).strftime("%d/%m/%Y")
 
-    expect { find('button.bg-green-500[type="submit"]').click }.to change { Lot.count }.by(1)
+    expect { find("##{find('tool-tip', text: 'Salvar lote')[:for]}").click }.to change { Lot.count }.by(1)
   end
 
   scenario "Edit Lot" do
@@ -33,7 +33,7 @@ RSpec.feature "Lot" do
 
     fill_in "Preço", with: "1500"
 
-    expect { find('button.bg-green-500[type="submit"]').click }.to change { lot.reload.price_cents }.from(1000).to(150000)
+    expect { find("##{find('tool-tip', text: 'Salvar lote')[:for]}").click }.to change { lot.reload.price_cents }.from(1000).to(150000)
 
     expect(page).to have_content("R$1,500.00")
   end

@@ -4,7 +4,6 @@ class EventsController < ApplicationController
 
   def show
     @lots = @event.lots
-    @lot = Lot.new
   end
 
   def new

@@ -2,6 +2,6 @@
   <%= render @lot, event: @event %>
 <% end %>
 
-<%= turbo_stream.replace @child_lot do %>
-  <%= render @child_lot, event: @event %>
+<%= turbo_stream.replace @lot.children do %>
+  <%= render @lot.children, event: @event %>
 <% end %>
