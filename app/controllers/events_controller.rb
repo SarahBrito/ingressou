@@ -3,6 +3,7 @@ class EventsController < ApplicationController
   before_action :load_categories
 
   def show
+    @lots = @event.lots
   end
 
   def new

@@ -1,0 +1,5 @@
+<%= turbo_stream.update nested_dom_id(@event, Lot.new), "" %>
+
+<%= turbo_stream.append nested_dom_id(@event, "lot_items") do %>
+  <%= render @lot, event: @event %>
+<% end %>

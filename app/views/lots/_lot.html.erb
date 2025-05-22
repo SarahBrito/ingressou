@@ -1,0 +1,45 @@
+<%= turbo_frame_tag lot do %>
+  <div class="mx-auto flex justify-between items-center mb-2 p-2" style="width: 800px;">
+    <div style="width: 170px;" class="text-center">
+      <%= number_to_currency(lot.price, unit: "R$") %>
+    </div>
+    <div style="width: 170px;" class="text-center">
+      <%= lot.starts_on&.strftime("%d/%m/%Y") %>
+    </div>
+    <div style="width: 170px;" class="text-center">
+      <%= lot.ends_on&.strftime("%d/%m/%Y") %>
+    </div>
+    
+    <div class="flex items-center gap-4" style="width: 170px;" class="text-center">
+      <% if lot.active? %>
+          <%= render Primer::Beta::IconButton.new(
+            icon: :trash,
+            "aria-label": "Deletar lote",
+            size: :large,
+            scheme: :default,
+            disabled: true
+          ) %>
+      <% else %>
+        <%= link_to event_lot_path(@event, lot),
+          method: :delete,
+          data: { turbo_method: :delete },
+          class: "inline-block" do %>
+          <%= render Primer::Beta::IconButton.new(
+            icon: :trash,
+            "aria-label": "Deletar lote",
+            size: :large,
+            scheme: :default
+          ) %>
+        <% end %>
+      <% end %>
+      <%= render(Primer::Beta::IconButton.new(
+        scheme: :default,
+        size: :large,
+        icon: :pencil,
+        tag: :a,
+        href: edit_event_lot_path(@event, lot),
+        "aria-label": "Editar lote",
+      )) %>
+    </div>
+  </div>
+<% end %>
