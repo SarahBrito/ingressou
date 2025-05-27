@@ -1,7 +1,7 @@
 Rails.application.routes.draw do
   resources :events, except: [ :index, :destroy ] do
     resources :lots, except: [ :index, :show ]
-    resources :orders
+    resources :orders, only: [ :index ], module: :events
   end
   resources :producers, only: [ :new, :create, :show ]
   devise_for :users
