@@ -3,6 +3,8 @@ class Event < ApplicationRecord
   belongs_to :address
   belongs_to :producer
   has_many :lots, inverse_of: :event, dependent: :destroy, autosave: true
+  has_many :orders
+
   accepts_nested_attributes_for :address
 
   validates :title, presence: true

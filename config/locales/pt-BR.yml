@@ -33,5 +33,8 @@ pt-BR:
         city: Cidade
         state: Estado
         zip_code: CEP
+      order/status:
+        pending: "Pendente"
+        paid: "Pago"
     errors:
       models:

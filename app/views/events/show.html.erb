@@ -5,6 +5,11 @@
         <h2 class="text-3xl text-[#068EBA] mb-3"><%= @event.title %></h2>
         <div class="flex space-x-2">
           <%= render(Primer::Beta::Button.new(
+            href: event_orders_path(@event),
+            tag: :a,
+            scheme: :primary, 
+            muted: false)) {'Pedidos'} %>
+          <%= render(Primer::Beta::Button.new(
             href: producer_path(@event.producer), 
             tag: :a,
             scheme: :primary, 
