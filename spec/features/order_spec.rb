@@ -18,7 +18,7 @@ RSpec.feature "Order" do
 
     orders.each do |order|
       expect(page).to have_content(Order.human_attribute_name(:status))
-      expect(page).to have_content(order.amount_cents / 100.0)
+      expect(page).to have_content(order.amount)
       expect(page).to have_content(order.quantity)
     end
   end

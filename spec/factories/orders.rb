@@ -1,8 +1,8 @@
 FactoryBot.define do
   factory :order do
     status { "pending" }
-    amount_cents { Faker::Number.between(from: 5000, to: 10000) }
-    quantity { Faker::Number.between(from: 1, to: 5) }
+    amount_cents { 7500 }
+    quantity { 2 }
     event
   end
 end
