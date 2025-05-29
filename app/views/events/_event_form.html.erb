@@ -34,7 +34,7 @@
 </div>
 
 <%= render(Primer::Alpha::Select.new(name: "event[category_id]", label: "Categoria", required: true)) do |c| %>
-  <% c.option(label: "Selecione uma categoria", value: "", selected: @event.category.nil?) %>
+  <% c.option(label: "Selecione uma categoria", value: "") %>
   <% @categories.each do |category| %>
     <% c.option(label: category.name, value: category.id, selected: @event.category_id == category.id) %>
   <% end %>

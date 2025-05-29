@@ -1,0 +1,36 @@
+<% content_for :title, "Pedidos" %>
+
+<div class="mx-auto md:w-7xl w-full flex flex-col gap-4">
+  <%= render(Primer::Box.new(border: :bottom, p: 3, mb: 3)) do %>
+    <h2 class="font-bold text-4xl">Pedidos - <%= @event.title %></h2>
+  <% end %>
+  <div class="space-y-6 bg-white shadow-md rounded-lg p-6 border">
+    <% if @orders.any? %>
+      <div class="overflow-x-auto">
+        <table class="mx-auto" style="width: 800px;">
+          <thead class="bg-gray-100">
+            <tr>
+              <th class="px-4 py-2 border-b">Status</th>
+              <th class="px-4 py-2 border-b">Valor</th>
+              <th class="px-4 py-2 border-b">Qtd. de Ingressos</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @orders.each do |order| %>
+              <tr>
+                <td class="px-4 py-2 border-b text-center"><%= Order.human_attribute_name("order.status.#{order.status}") %></td>
+                <td class="px-4 py-2 border-b text-center"><%= number_to_currency(order.amount, unit: "R$") %></td>
+                <td class="px-4 py-2 border-b text-center"><%= order.quantity %></td>
+              </tr>
+            <% end %>
+          </tbody>
+      </table>
+      </div>
+    <% else %>
+      <div class="text-center text-gray-500 text-lg">
+        <%= render(Primer::Beta::Octicon.new(icon: :package, size: :medium)) %>
+        Nenhum pedido encontrado
+      </div>
+    <% end %>
+  </div>
+</div>

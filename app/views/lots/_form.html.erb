@@ -1,0 +1,27 @@
+
+  <%= primer_form_with(model: [event, lot], local: false) do |f| %>
+    <div class="flex justify-between items-center mx-auto p-2" style="width: 800px;">
+      <%= render "lots/lot_form", f: f %>
+
+      <div class="flex items-center gap-4" style="width: 170px;">
+        <%= render(Primer::Beta::IconButton.new(
+          scheme: :default,
+          size: :large,
+          icon: :x,
+          tag: :a,
+          href: event_path(@event),
+          classes: "bg-green-500 hover:bg-green-600 text-white rounded-lg",
+          "aria-label": "Cancelar",
+        )) %>
+      <%= render(Primer::Beta::IconButton.new(
+          scheme: :primary,
+          size: :large,
+          icon: :check,
+          tag: :button,
+          type: :submit,
+          classes: "bg-green-500 hover:bg-green-600 text-white rounded-lg",
+          "aria-label": "Salvar lote",
+        )) %>
+      </div>
+    </div>
+  <% end %>
