@@ -257,7 +257,7 @@ GEM
     pp (0.6.2)
       prettyprint
     prettyprint (0.2.0)
-    primer_view_components (0.43.1)
+    primer_view_components (0.43.2)
       actionview (>= 7.1.0)
       activesupport (>= 7.1.0)
       octicons (>= 18.0.0)
@@ -475,7 +475,7 @@ DEPENDENCIES
   money
   money-rails
   pg (~> 1.1)
-  primer_view_components (~> 0.43.1)
+  primer_view_components (~> 0.43.2)
   propshaft
   puma (>= 5.0)
   rails (~> 8.0.2)
