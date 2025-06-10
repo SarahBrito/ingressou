@@ -38,3 +38,28 @@ pt-BR:
         paid: "Pago"
     errors:
       models:
+
+  date:
+    formats:
+      default: "%d/%m/%Y"
+      short_month: "%d de %b"
+      event_long: "%d %b - %Y • %H:%M"
+    abbr_month_names:
+      - 
+      - Jan
+      - Fev
+      - Mar
+      - Abr
+      - Mai
+      - Jun
+      - Jul
+      - Ago
+      - Set
+      - Out
+      - Nov
+      - Dez
+  time:
+    formats:
+      default: "%d/%m/%Y"
+      short_month: "%d de %b"
+      event_long: "%d %b - %Y • %H:%M"

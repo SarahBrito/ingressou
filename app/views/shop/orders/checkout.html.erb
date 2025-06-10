@@ -1,0 +1,36 @@
+<div data-controller="hello" class="mx-auto md:w-7xl w-full flex flex-col gap-4 ">
+  <div class="bg-linear-to-r from-cyan-500 to-blue-500 rounded-4xl">
+    <div class="bg-white/30 backdrop-blur-lg p-6  rounded-4xl shadow-lg flex flex-col gap-4">
+      <h2 class="font-bold text-3xl"><%= @event.title %></h2>
+      <div class="flex items-center gap-4">
+        <div class="flex items-center gap-2">
+          <%= render(Primer::Beta::Octicon.new(:calendar, size: :small)) %>
+          <span><%= l(@event.starts_at, format: :event_long) %></span>
+        </div>
+        >
+        <div class="flex items-center gap-2">
+          <%= render(Primer::Beta::Octicon.new(:calendar, size: :small)) %>
+          <span><%= l(@event.ends_at, format: :event_long) %></span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <%= render(Primer::Beta::Octicon.new(:location, size: :small)) %>
+        <span><%= @event.address.street %>,</span>
+        <span><%= @event.address.number %> - </span>
+        <span><%= @event.address.city %> - <%= @event.address.state %></span>
+      </div>
+    </div>
+  </div>
+  <div class="bg-white p-6 rounded-lg shadow-lg flex flex-col gap-4">
+    <div>
+      <h3>Descrição do evento</h3>
+      <p><%= @event.description %></p>
+    </div>
+    <div class="flex flex-col border border-gray-300 rounded-lg w-[400px]">
+      <div class="p-2 flex items-center justify-center bg-[#f3f4f6]">
+        <h3 class="text-black">Ingressos</h3>
+      </div>
+      <%= render 'shop/orders/form', event: @event %>
+    </div>
+  </div>
+</div>

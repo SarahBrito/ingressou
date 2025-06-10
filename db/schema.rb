@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_05_26_115628) do
+ActiveRecord::Schema[8.0].define(version: 2025_06_01_204845) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -82,6 +82,16 @@ ActiveRecord::Schema[8.0].define(version: 2025_05_26_115628) do
     t.index ["user_id"], name: "index_producers_on_user_id"
   end
 
+  create_table "tickets", force: :cascade do |t|
+    t.bigint "lot_id", null: false
+    t.bigint "order_id", null: false
+    t.string "code", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["lot_id"], name: "index_tickets_on_lot_id"
+    t.index ["order_id"], name: "index_tickets_on_order_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "email", default: "", null: false
     t.string "encrypted_password", default: "", null: false
@@ -100,4 +110,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_05_26_115628) do
   add_foreign_key "lots", "events"
   add_foreign_key "orders", "events"
   add_foreign_key "producers", "users"
+  add_foreign_key "tickets", "lots"
+  add_foreign_key "tickets", "orders"
 end

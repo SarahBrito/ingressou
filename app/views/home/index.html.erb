@@ -1,3 +1,24 @@
-<div>
-  <h1 class="font-bold text-4xl">Home</h1>
+<div class="mx-auto md:w-7xl w-full flex flex-col gap-4">
+  <h1 class="font-bold text-4xl">Eventos</h1> 
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+    <% @events.each do |event| %>
+      <%= render(Primer::Beta::Link.new(href: shop_checkout_path(event), scheme: :secondary, muted: true)) do %>
+          <%= render(Primer::Box.new(
+            border: true,
+            border_radius: 3,
+            classes: "hover:bg-gray-100 transition rounded-lg",
+          )) do %>
+            <div class="min-h-[100px] bg-gradient-to-r from-cyan-500 to-blue-500">
+              <div class="bg-white/30 backdrop-blur-lg min-h-[100px]"></div>
+            </div>
+            <div class="pl-4">
+              <h3 class="text-md font-bold text-gray-800"><%= truncate(event.title, length: 15) %></h3>
+              <p class="text-sm text-gray-600 mt-2">
+                <%= l(event.starts_at, format: :short_month) %> á <%= l(event.ends_at, format: :short_month) %>
+              </p>
+            </div>
+          <% end %>
+      <% end %>
+    <% end %>
+  </div>
 </div>
