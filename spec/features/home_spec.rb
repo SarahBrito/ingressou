@@ -3,7 +3,7 @@ require 'rails_helper'
 RSpec.feature "Home Page" do
   scenario "displays the correct title" do
     visit root_path
-    expect(page).to have_content("Home")
+    expect(page).to have_content("Eventos")
   end
 
   scenario "navigate to login page" do
