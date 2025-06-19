@@ -1,6 +1,7 @@
 class Order < ApplicationRecord
   belongs_to :event
   has_one :lot
+  has_many :tickets, dependent: :destroy
 
   monetize :amount_cents, as: :amount, with_model_currency: :currency
   enum :status, { pending: "pending", paid: "paid" }, default: "pending"
@@ -16,11 +17,11 @@ class Order < ApplicationRecord
 
   def generate_tickets
     quantity.times do
-      Ticket.create!(order: self, lot: lot)
+      self.tickets.create!(lot: lot)
     end
   end
 
   def lot
-    event&.lots&.find_by(status: "active")
+    event&.lots&.find_by(status: :active)
   end
 end

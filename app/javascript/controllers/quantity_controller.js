@@ -3,38 +3,42 @@ import { Controller } from "@hotwired/stimulus"
 // Connects to data-controller="quantity"
 export default class extends Controller {
   static targets = ["quantity", "amount", "submit"]
-  static values = { lotPrice: Number }
+  static values = { 
+    lotPrice: Number, 
+    quantity: { type: Number, default: 1 }
+  }
 
   connect() {
+    this.quantityTarget.value = this.quantityValue
     this.updateAmount()
   }
 
   updateAmount() {
-    const quantity = parseInt(this.quantityTarget.value) || 0
-    const amount = this.lotPriceValue * quantity
+    this.quantityTarget.value = this.quantityValue
+    const amount = this.lotPriceValue * this.quantityValue
     this.amountTarget.textContent = amount.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 
-    const amountContainer = document.querySelector('.amount-container')
+    const amountTarget = document.querySelector('.amount-container')
 
-    if (quantity > 0) {
-      amountContainer.style.display = 'flex'
+    if (this.quantityValue > 0) {
+      amountTarget.style.display = 'flex'
       this.submitTarget.disabled = false
     } else {
-      amountContainer.style.display = 'none'
+      amountTarget.style.display = 'none'
       this.submitTarget.disabled = true
     }
   }
   
   increment() {
-    let value = parseInt(this.quantityTarget.value) || 0
-    this.quantityTarget.value = value + 1
+    this.quantityValue = this.quantityValue + 1
+    this.quantityTarget.value = this.quantityValue
     this.updateAmount()
   }
 
   decrement() {
-    let value = parseInt(this.quantityTarget.value) || 0
-    if (value >= 1) {
-      this.quantityTarget.value = value - 1
+    if (this.quantityValue > 1) {
+      this.quantityValue = this.quantityValue - 1
+      this.quantityTarget.value = this.quantityValue
       this.updateAmount()
     }
   }

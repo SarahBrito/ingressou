@@ -17,6 +17,28 @@ class Event < ApplicationRecord
     canceled: "canceled",
     finished: "finished"
   }, default: "draft"
+
+  scope :active, -> { where(active: true) }
+
+  def active_lot
+    current_active = lots.active.first
+    return current_active if current_active.ends_on >= Date.today
+
+    if current_active
+      next_lot = current_active.children.order(:starts_on).first
+      if next_lot
+        Lot.transaction do
+          current_active.update!(status: :inactive)
+          next_lot.update!(status: :active)
+        end
+        return next_lot
+      else
+        current_active.update!(status: :inactive)
+      end
+    end
+
+    nil
+  end
 end
 
 # == Schema Information

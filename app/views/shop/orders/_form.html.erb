@@ -1,37 +1,35 @@
 <div class="p-4">
-  <% @event.lots.each do |lot| %>
-    <% if lot.active? %>
-      <%= primer_form_with(
-        url: shop_process_checkout_path, 
-        model: @order, 
-        remote: true,
-        data: { controller: "quantity", quantity_lot_price_value: lot.price.to_f },
-      ) do |f| %>
-        <div class="">
-          <div class="flex flex-col gap-2 mb-4">
-            <div class="border-b border-gray-300">
-              <div class="flex items-center justify-between">
-                <p class="font-bold text-base"><%= number_to_currency(lot.price, unit: "R$") %></p>
-                <%= render 'shared/ticket_quantity', f: f %>
-              </div>
-              <p class="italic text-xs">Vendas até <%= l(lot.ends_on, format: :default) %></p>
+  <% if @event.active_lot %>
+    <%= primer_form_with(
+      url: shop_process_checkout_path, 
+      model: @order, 
+      remote: true,
+      data: { controller: "quantity", quantity_lot_price_value: @event.active_lot.price.to_f },
+    ) do |f| %>
+      <div class="">
+        <div class="flex flex-col gap-2 mb-4">
+          <div class="border-b border-gray-300">
+            <div class="flex items-center justify-between">
+              <p class="font-bold text-base"><%= number_to_currency(@event.active_lot.price, unit: "R$") %></p>
+              <%= render 'shared/ticket_quantity', f: f %>
             </div>
-            <div class="amount-container flex gap-2 items-center justify-between font-bold text-base">
-              <span class="">Total</span>
-              <span class="" data-quantity-target="amount"></span>
-            </div>
+            <p class="italic text-xs">Lote disponível até <%= l(@event.active_lot.ends_on, format: :default) %></p>
           </div>
-          <%= render(Primer::Beta::Button.new(
-            type: :submit, 
-            size: :large, 
-            scheme: :primary, 
-            classes: "bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg",
-            disabled: true,
-            data: { quantity_target: "submit" }
-            )) { "Comprar" } 
-          %>
+          <div class="amount-container flex gap-2 items-center justify-between font-bold text-base">
+            <span class="">Total</span>
+            <span class="" data-quantity-target="amount"></span>
+          </div>
         </div>
-      <% end %>
+        <%= render(Primer::Beta::Button.new(
+          type: :submit, 
+          size: :large, 
+          scheme: :primary, 
+          classes: "bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg",
+          disabled: true,
+          data: { quantity_target: "submit" }
+          )) { "Comprar" } 
+        %>
+      </div>
     <% end %>
   <% end %>
 </div>

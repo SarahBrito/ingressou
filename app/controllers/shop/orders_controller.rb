@@ -25,11 +25,11 @@ module Shop
     end
 
     def set_lot
-      @lot = @event.lots.find_by(status: "active")
+      @lot = @event.lots.find_by(status: :active)
     end
 
     def order_params
-      params.require(:order).permit(:event_id, :quantity)
+      params.require(:order).permit(:quantity)
     end
   end
 end
