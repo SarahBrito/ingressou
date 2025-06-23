@@ -38,7 +38,8 @@ pt-BR:
         pending: "Pendente"
         paid: "Pago"
     errors:
-      models:
+      messages:
+        record_invalid: "A validação falhou: %{errors}"
 
   date:
     formats:

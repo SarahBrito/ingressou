@@ -13,7 +13,6 @@ RSpec.feature "Home Page" do
     visit root_path
 
     expect(page).to have_content("Eventos")
-    save_and_open_page
     expect(page).to have_content(published_event.title[0..7])
     expect(page).not_to have_content(draft_event.title)
   end

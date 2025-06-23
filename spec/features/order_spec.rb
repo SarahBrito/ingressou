@@ -10,6 +10,7 @@ RSpec.feature "Order" do
   end
 
   scenario "list existing orders" do
+    create(:lot, event: event)
     orders = create_list(:order, 2, event: event)
 
     visit event_orders_path(event)
