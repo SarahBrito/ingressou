@@ -4,6 +4,7 @@ module Shop
     before_action :set_lot, only: [ :checkout, :process_checkout ]
     def checkout
       @order = Order.new(event: @event)
+      @tickets_available =  @event.tickets_available
     end
 
     def process_checkout

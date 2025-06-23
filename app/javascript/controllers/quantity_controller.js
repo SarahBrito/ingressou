@@ -2,10 +2,11 @@ import { Controller } from "@hotwired/stimulus"
 
 // Connects to data-controller="quantity"
 export default class extends Controller {
-  static targets = ["quantity", "amount", "submit"]
+  static targets = ["quantity", "amount", "submit", "increment"]
   static values = { 
     lotPrice: Number, 
-    quantity: { type: Number, default: 1 }
+    quantity: { type: Number, default: 1 },
+    ticketsAvailable: { type: Number}
   }
 
   connect() {
@@ -26,6 +27,10 @@ export default class extends Controller {
     } else {
       amountTarget.style.display = 'none'
       this.submitTarget.disabled = true
+    }
+
+    if (this.incrementTarget) {
+      this.incrementTarget.disabled = this.quantityValue >= this.ticketsAvailableValue
     }
   }
   

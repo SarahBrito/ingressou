@@ -1,10 +1,17 @@
 <div class="p-4">
   <% if @event.active_lot %>
+    <div>
+      <p>Quantidade disponível: <%= @event.tickets_available %></p>
+    </div>
     <%= primer_form_with(
       url: shop_process_checkout_path, 
       model: @order, 
       remote: true,
-      data: { controller: "quantity", quantity_lot_price_value: @event.active_lot.price.to_f },
+      data: { 
+        controller: "quantity", 
+        quantity_lot_price_value: @event.active_lot.price.to_f,
+        quantity_tickets_available_value: @tickets_available
+      },
     ) do |f| %>
       <div class="">
         <div class="flex flex-col gap-2 mb-4">

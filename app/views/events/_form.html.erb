@@ -5,6 +5,18 @@
       <%= render "events/status_form", f: f %>
       <%= render "events/event_form", f: f %>
     <% end %>
+
+     <%= render(Primer::Box.new(classes: "space-y-6 bg-white shadow-md rounded-lg p-6")) do %>
+      <h3 class="font-bold text-2xl text-[#068EBA] mb-3">Ingressos</h3>
+      <%= render(Primer::Alpha::TextField.new(
+        name: "event[tickets_quantity]",
+        label: "Quantidade de Ingressos",
+        type: "number",
+        value: @event.tickets_quantity,
+        class: "p-3",
+        required: true,
+      )) %>
+    <% end %>
    
     <%= render(Primer::Box.new(classes: "space-y-6 bg-white shadow-md rounded-lg p-6")) do %>
       <h3 class="font-bold text-2xl text-[#068EBA] mb-3">Local do Evento</h3>
