@@ -26,7 +26,7 @@ pt-BR:
         published: "Publicado"
         canceled: "Cancelado"
         finished: "Finalizado"
-        sould_out: "Esgotado"
+        sold_out: "Esgotado"
       address:
         street: Rua
         number: Número

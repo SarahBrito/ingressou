@@ -3,14 +3,14 @@ require 'rails_helper'
 RSpec.feature "Lot" do
   let(:user) { create(:user, :with_producer) }
   let(:producer) { user.producers.first }
-  let(:event) { create(:event, producer: producer) }
+  let(:event) { create(:event, producer:) }
 
   before do
     login_as(user, scope: :user)
   end
 
   scenario "Create Lot" do
-    event = create(:event, producer: producer)
+    event = create(:event, producer:)
 
     visit event_path(event)
 

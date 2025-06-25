@@ -10,12 +10,12 @@ export default class extends Controller {
   }
 
   connect() {
-    this.quantityTarget.value = this.quantityValue
     this.updateAmount()
   }
 
   updateAmount() {
     this.quantityTarget.value = this.quantityValue
+    
     const amount = this.lotPriceValue * this.quantityValue
     this.amountTarget.textContent = amount.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 
@@ -29,21 +29,17 @@ export default class extends Controller {
       this.submitTarget.disabled = true
     }
 
-    if (this.incrementTarget) {
-      this.incrementTarget.disabled = this.quantityValue >= this.ticketsAvailableValue
-    }
+    this.incrementTarget.disabled = this.quantityValue >= this.ticketsAvailableValue
   }
   
   increment() {
     this.quantityValue = this.quantityValue + 1
-    this.quantityTarget.value = this.quantityValue
     this.updateAmount()
   }
 
   decrement() {
     if (this.quantityValue > 1) {
       this.quantityValue = this.quantityValue - 1
-      this.quantityTarget.value = this.quantityValue
       this.updateAmount()
     }
   }

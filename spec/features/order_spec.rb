@@ -3,7 +3,7 @@ require 'rails_helper'
 RSpec.feature "Order" do
   let(:user) { create(:user, :with_producer) }
   let(:producer) { user.producers.first }
-  let(:event) { create(:event, producer: producer) }
+  let(:event) { create(:event, producer:) }
 
   before do
     login_as(user, scope: :user)
@@ -11,7 +11,7 @@ RSpec.feature "Order" do
 
   scenario "list existing orders" do
     create(:lot, event: event)
-    orders = create_list(:order, 2, event: event)
+    orders = create_list(:order, 2, event:)
 
     visit event_orders_path(event)
 

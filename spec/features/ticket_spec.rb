@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.feature "Order" do
+RSpec.feature "Checkout" do
   let(:user) { create(:user, :with_producer) }
   let(:producer) { user.producers.first }
 
@@ -9,7 +9,7 @@ RSpec.feature "Order" do
   end
 
   scenario "User creates a ticket", js: true do
-    events = create_list(:event, 3, status: "published", producer: producer)
+    events = create_list(:event, 3, status: "published", producer:)
     create(:lot, event: events[0])
 
     visit root_path
@@ -25,7 +25,7 @@ RSpec.feature "Order" do
   end
 
   scenario "Checkout should show next active batch when current batch is expired" do
-    events = create_list(:event, 3, status: "published", producer: producer)
+    events = create_list(:event, 3, status: "published", producer:)
     first_lot = create(:lot, event: events[0], starts_on: 1.day.ago, ends_on: 3.day.from_now)
     second_lot = create(:lot, event: events[0], parent: first_lot, starts_on: first_lot.ends_on + 1.day, ends_on: 5.day.from_now)
 

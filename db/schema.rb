@@ -43,7 +43,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_06_19_123329) do
     t.string "status"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.integer "tickets_quantity", default: 0, null: false
+    t.integer "tickets_quantity", null: false
     t.index ["address_id"], name: "index_events_on_address_id"
     t.index ["category_id"], name: "index_events_on_category_id"
     t.index ["producer_id"], name: "index_events_on_producer_id"

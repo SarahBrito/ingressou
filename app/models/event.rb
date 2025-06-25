@@ -19,26 +19,23 @@ class Event < ApplicationRecord
     sold_out: "sold_out"
   }, default: "draft"
 
-  scope :active, -> { where(active: true) }
+  scope :available, -> { published.where(ends_at: Time.current...).joins(:lots).merge(Lot.active) }
 
   def active_lot
-    current_active = lots.active.first
-    return current_active if current_active.ends_on >= Date.today
+    current_lot = lots.active.first
 
-    if current_active
-      next_lot = current_active.children.order(:starts_on).first
-      if next_lot
-        Lot.transaction do
-          current_active.update!(status: :inactive)
-          next_lot.update!(status: :active)
-        end
-        return next_lot
-      else
-        current_active.update!(status: :inactive)
-      end
+    return nil unless current_lot
+
+    return current_lot if current_lot.ends_on >= Date.today
+
+    next_lot = current_lot.children.order(:starts_on).first
+
+    Lot.transaction do
+      current_lot.update!(status: :inactive)
+      next_lot&.update!(status: :active)
     end
 
-    nil
+    next_lot
   end
 
   def update_status_if_sold_out!
@@ -71,7 +68,7 @@ end
 #  status           :string
 #  created_at       :datetime         not null
 #  updated_at       :datetime         not null
-#  tickets_quantity :integer
+#  tickets_quantity :integer          not null
 #
 # Indexes
 #

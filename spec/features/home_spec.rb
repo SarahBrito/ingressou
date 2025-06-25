@@ -5,9 +5,9 @@ RSpec.feature "Home Page" do
   let(:producer) { user.producers.first }
 
   scenario "displays only published events" do
-    published_event = create(:event, status: "published", producer: producer)
+    published_event = create(:event, status: "published", producer:)
     create(:lot, event: published_event)
-    draft_event = create(:event, producer: producer)
+    draft_event = create(:event, producer:)
     create(:lot, event: draft_event)
 
     visit root_path

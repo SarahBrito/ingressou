@@ -20,12 +20,12 @@ class Order < ApplicationRecord
 
   def generate_tickets
     quantity.times do
-      self.tickets.create!(lot: lot)
+      tickets.create!(lot: lot)
     end
   end
 
   def lot
-    event&.lots&.find_by(status: :active)
+    event&.lots.active.first
   end
 
   def update_event_status
@@ -33,8 +33,6 @@ class Order < ApplicationRecord
   end
 
   def quantity_cannot_exceed_tickets_available
-    return unless event && quantity.present?
-
     if quantity > event.tickets_available
       errors.add(:quantity, "maior que a quantidade de ingressos disponíveis")
     end
