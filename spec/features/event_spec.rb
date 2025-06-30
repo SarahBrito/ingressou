@@ -21,6 +21,7 @@ RSpec.feature "Event" do
     fill_in "Descrição", with: "Event Description"
     fill_in "Data de Início", with: (Date.tomorrow.to_time.change(hour: 10, min: 0)).strftime("%d/%m/%Y %H:%M")
     fill_in "Data de Término", with: (Date.tomorrow.to_time.change(hour: 12, min: 0)).strftime("%d/%m/%Y %H:%M")
+    fill_in "Quantidade de Ingressos", with: 20
 
     select category.name, from: "Categoria"
 
@@ -44,6 +45,7 @@ RSpec.feature "Event" do
     fill_in "Descrição", with: "Event Description"
     fill_in "Data de Início", with: (Date.tomorrow.to_time.change(hour: 10, min: 0)).strftime("%d/%m/%Y %H:%M")
     fill_in "Data de Término", with: (Date.tomorrow.to_time.change(hour: 12, min: 0)).strftime("%d/%m/%Y %H:%M")
+    fill_in "Quantidade de Ingressos", with: 20
 
     select category.name, from: "Categoria"
 
@@ -63,7 +65,7 @@ RSpec.feature "Event" do
   end
 
   scenario "List with Events on Producer Show Page" do
-    events = create_list(:event, 3, producer: producer)
+    events = create_list(:event, 3, producer:)
 
     visit producer_path(producer)
 
@@ -80,7 +82,7 @@ RSpec.feature "Event" do
   end
 
   scenario "Navigate to Event Show Page from Event Card" do
-    event = create(:event, producer: producer)
+    event = create(:event, producer:)
 
     visit producer_path(producer)
 
@@ -91,7 +93,7 @@ RSpec.feature "Event" do
   end
 
   scenario "Edit Event" do
-    event = create(:event, title: "Event title", producer: producer)
+    event = create(:event, title: "Event title", producer:)
 
     visit event_path(event)
 
@@ -111,7 +113,7 @@ RSpec.feature "Event" do
 
   scenario "Edit Event Address" do
     address = create(:address, street: "Old Street", city: "Old City", state: "Old State")
-    event = create(:event, title: "Event title", producer: producer, address: address)
+    event = create(:event, title: "Event title", producer:, address: address)
 
     visit event_path(event)
 

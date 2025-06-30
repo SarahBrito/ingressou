@@ -26,6 +26,7 @@ pt-BR:
         published: "Publicado"
         canceled: "Cancelado"
         finished: "Finalizado"
+        sold_out: "Esgotado"
       address:
         street: Rua
         number: Número
@@ -37,4 +38,30 @@ pt-BR:
         pending: "Pendente"
         paid: "Pago"
     errors:
-      models:
+      messages:
+        record_invalid: "A validação falhou: %{errors}"
+
+  date:
+    formats:
+      default: "%d/%m/%Y"
+      short_month: "%d de %b"
+      event_long: "%d %b - %Y • %H:%M"
+    abbr_month_names:
+      - 
+      - Jan
+      - Fev
+      - Mar
+      - Abr
+      - Mai
+      - Jun
+      - Jul
+      - Ago
+      - Set
+      - Out
+      - Nov
+      - Dez
+  time:
+    formats:
+      default: "%d/%m/%Y"
+      short_month: "%d de %b"
+      event_long: "%d %b - %Y • %H:%M"

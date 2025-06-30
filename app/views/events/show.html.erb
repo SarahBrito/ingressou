@@ -76,11 +76,11 @@
   <% end %>
   
   
-  <%= render(Primer::Box.new(classes: "space-y-6 bg-white shadow-md rounded-lg p-6 w-[600px] border")) do %>
+  <%= render(Primer::Box.new(classes: "space-y-6 bg-white shadow-md rounded-lg p-6 border")) do %>
     <h2 class="font-bold text-2xl text-[#068EBA] mb-3">Adicionar Lotes</h2>
 
     <%= turbo_frame_tag @event do %>
-        <div class="mx-auto flex items-center justify-between bg-gray-100 rounded-md p-2" style="width: 800px;">
+        <div class="mx-auto flex items-center justify-between bg-gray-100 rounded-md p-2 w-[800px]">
           <div style="width: 170px;" class="text-center font-bold text-gray-700"> Preço </div>
           <div style="width: 170px;" class="text-center font-bold text-gray-700"> Inicio </div>
           <div style="width: 170px;" class="text-center font-bold text-gray-700"> Término </div>

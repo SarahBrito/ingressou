@@ -52,6 +52,7 @@ class EventsController < ApplicationController
         :category_id,
         :status,
         :address_id,
+        :tickets_quantity,
         address_attributes: [
           :street,
           :number,

@@ -3,14 +3,14 @@ require 'rails_helper'
 RSpec.feature "Lot" do
   let(:user) { create(:user, :with_producer) }
   let(:producer) { user.producers.first }
-  let(:event) { create(:event, producer: producer) }
+  let(:event) { create(:event, producer:) }
 
   before do
     login_as(user, scope: :user)
   end
 
   scenario "Create Lot" do
-    event = create(:event, producer: producer)
+    event = create(:event, producer:)
 
     visit event_path(event)
 
@@ -38,16 +38,15 @@ RSpec.feature "Lot" do
     expect(page).to have_content("R$1,500.00")
   end
 
-  xit scenario "Delete Lot" do
-    first_lot = create(:lot, event: event)
+  scenario "Delete Lot" do
+    create(:lot, event: event)
     event.reload
     second_lot = create(:lot, event: event)
 
     visit event_path(event)
 
-    expect { find("a[href='/events/#{event.id}/lots/#{second_lot.id}'] button").click }.to change { Lot.count }.by(-1)
+    expect { find("a[data-method='delete'][href='/events/#{event.id}/lots/#{second_lot.id}']").click }.to change { Lot.count }.by(-1)
   end
-
 
   scenario "First lot of the event must be created with active status" do
     visit event_path(event)

@@ -1,0 +1,37 @@
+<div class="flex items-center gap-2 w-[120px]">
+  <%= render(Primer::Beta::IconButton.new(
+    scheme: :default,
+    size: :small,
+    icon: :dash,
+    tag: :button,
+    classes: "bg-gray-200 hover:bg-gray-300 text-black rounded-lg",
+    "aria-label": "Decrementar",
+    data: { action: "click->quantity#decrement" }
+  )) %>
+  <%= render(Primer::Alpha::TextField.new(
+    name: "order[quantity]", 
+    label: "Quantidade de Ingressos",
+    placeholder: "0",
+    visually_hide_label: true,
+    value: @order.quantity, 
+    class: "p-3 text-center", 
+    required: true,
+    readonly: true,
+    data: { 
+      quantity_target: "quantity", 
+      action: "input->quantity#updateAmount",
+    }
+  )) %>
+  <%= render(Primer::Beta::IconButton.new(
+    scheme: :default,
+    size: :small,
+    icon: :plus,
+    tag: :button,
+    classes: "bg-green-500 hover:bg-green-600 text-white rounded-lg",
+    "aria-label": "Incrementar",
+    data: { 
+      action: "click->quantity#increment",
+      quantity_target: "increment"
+     }
+  )) %>
+</div>
