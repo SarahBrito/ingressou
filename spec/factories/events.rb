@@ -9,5 +9,11 @@ FactoryBot.define do
     category
     producer
     address
+
+    trait :with_lot do
+      after(:create) do |event|
+        create(:lot, event: event)
+      end
+    end
   end
 end

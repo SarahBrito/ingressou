@@ -41,4 +41,24 @@ RSpec.feature "Checkout" do
 
     expect(page).to have_content(second_lot.price)
   end
+
+  scenario "User can only select a quantity less than or equal to available quantity", js: true do
+    event = create(:event, status: "published", tickets_quantity: 5, producer:)
+    create(:lot, event:)
+    create(:order, status: "paid", event:)
+
+    tickets_available = event.tickets_available
+
+    visit root_path
+
+    find("a[href='/shop/checkout/#{event.id}']").click
+
+    expect(page).to have_content("Quantidade disponível: #{tickets_available}")
+
+    tickets_available.times { find("button[data-quantity-target='increment']").click }
+
+    expect(find("button[data-quantity-target='increment']")[:disabled]).to be true
+
+    expect(find("input[data-quantity-target='quantity']").value).to eq(tickets_available.to_s)
+  end
 end
